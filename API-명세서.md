@@ -5,12 +5,6 @@
 ```javascript
 POST /users
 ```
-- header
-```
-Content-Type: application/json
-Connection: keep-alive
-X-Requested-With: XMLHttpRequest
-```
 
 - request
 ```javascript
@@ -24,54 +18,72 @@ X-Requested-With: XMLHttpRequest
 ```
 
 - response
+```javascript
+SUCCESS { "success": true, "data": 7, "errorMessage": null }
+FAIL 
+```
     
 ### 로그인
-```
+```javascript
 POST /login
-```
-- header
-```
-Content-Type: application/json
-Connection: keep-alive
-X-Requested-With: XMLHttpRequest
 ```
 
 - request
-```json
+```javascript
 {
-  "account":"borajin",
-  "password":"1234"
+  "account": "borajin",
+  "password": "1234"
 }
 ```
 
 - response
-
-### 이메일 인증
-
-- request
-- response
-
-### 비밀번호 변경
-
-- request
-- response
-
-### 탈퇴
-
-- request
-- response
-
-### 회원 1명 정보 Read
-```
-GET /users/{user-id}
+```javascript
+SUCCESS { "success": true, "data": { "account": "borajin" }, "errorMessage": null }
+FAIL {}
 ```
 
-- request
-- response
+# FOLLOW
+### 팔로잉 목록 조회
+```javascript
+GET /follows/followings
+```
 
-### 회원 정보 변경
+- response
+```javascript
+SUCCESS { "success": true, "data": "[{
+			"id": 1,
+			"follower":
+			{
+			  "email": "borajin.soft@gmail.com",
+			  "introText": "연로그 투두입니다~~",
+			  "account": "yeonlog",
+			  "name": "연로그",
+			  "id": 2
+			},
+		}, ...]", "errorMessage": null }
 ```
-UPDATE /users/{user-id}
+
+### 팔로우
+```javascript
+POST /follows/{user-id}
 ```
-- request
-- response  
+
+- response
+```javascript
+SUCCESS { "success": true, "data": "", "errorMessage": null }
+FAIL { "success": false, "data": null, "errorMessage": "[ERROR] 해당 사용자가 없습니다.id : 3443" }
+```
+
+### 언팔로우
+```javascript
+DELETE /follows/{user-id}
+```
+
+- response
+```javascript
+SUCCESS { "success": true, "data": "", "errorMessage": null }
+FAIL { "success": false, "data": null, "errorMessage": "No class com.ndex.clonemate.follow.domain.Follow entity with id 434 exists!" }
+```
+
+
+

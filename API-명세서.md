@@ -112,7 +112,13 @@ GET /goals/{id}
 GET /goals
 ```
 #### response (list)
-목표 1개 조회와 같음.
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|orderNo|number|정렬순서|
+|contents|string|내용|
+|color|foramt string("#xxxxxx")|색상 해시코드값 # 포함|
+|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|공개범위|
 
 ### 목표 1개 생성
 ```
@@ -201,7 +207,18 @@ GET /todos
 |date|localdate(yyyy-mm-dd)||일자|
 
 #### response (list)
-투두 1개 가져오기 response 와 동일
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|goalId|number|상위 목표 key|
+|orderNo|number|정렬순서|
+|contents|string|내용|
+|date|localdate|일자|
+|startRepeatDate|localdate|반복시작일자|
+|endRepeatDate|localdate|반복종료일자|
+|repeatDays|object|요일별 반복 여부|
+|isChecked|bool|완료 여부|
+|likes|object|좋아요한 유저 리스트|
 
 #### 1달 투두 현황 조회
 ```

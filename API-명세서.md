@@ -1,12 +1,12 @@
 # API 목록
 
-### User
+### [User](#user-1)
 |method|url|Descriptions|
 |----|----|----|
 |POST|/users|회원가입|
 |POST|/login|로그인|
 
-### Goal
+### [Goal](#goal-1)
 |method|url|Descriptions|
 |----|----|----|
 |GET|/goals/{id}|목표 1개 조회|
@@ -15,7 +15,7 @@
 |PATCH|/goals/{id}|목표 1개 수정|
 |DELETE|/goals/{id}|목표 1개 삭제|
 
-### Todo
+### [Todo](#todo-1)
 |method|url|Descriptions|
 |----|----|----|
 |GET|/todos/{id}|투두 1개 조회|
@@ -28,20 +28,19 @@
 |DELETE|/todos/{id}|투두 1개 삭제|
 |DELETE|/todos|date 와 isChecked 조건에 해당하는 투두 여러개 삭제|
 
-### Like
+### [Like](#like-1)
 |method|url|Descriptions|
 |----|----|----|
 |POST|/likes/{todo-id}|좋아요|
 |DELETE|/likes/{todo-id}|좋아요 취소|
 
-### Follow
+### [Follow](#follow-1)
 |method|url|Descriptions|
 |----|----|----|
-|GET|/follows/followings|목표 1개 조회|
-|GET|/follows/followings|목표 1개 조회|
-|GET|/goals|목표 전체 조회|
-|POST|/likes/{todo-id}|좋아요|
-|DELETE|/likes/{todo-id}|좋아요 취소|
+|GET|/follows/followings|내가 팔로우한 유저 목록 조회|
+|GET|/follows/followers|나를 팔로우한 사람 목록 조회|
+|POST|/follows/{user-id}|팔로우|
+|DELETE|/follows/{id}|언팔로우|
 
 -----
 -----
@@ -289,3 +288,64 @@ DELETE /todos
 |----|----|----|----|
 |date|localdate(yyyy-mm-dd)|Y|일자|
 |isChecked|bool|Y|완료여부|
+
+
+## Like
+
+### 좋아요
+```
+POST /likes/{todo-id}
+```
+
+### 좋아요 해제
+```
+DELETE /likes/{todo-id}
+```
+
+
+## Follow
+
+### 내가 팔로우 한 사람 목록
+```
+GET /follows/followings
+```
+#### Response (list)
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|following|object|팔로우한 유저|
+
+##### following
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|유저 key|
+|account|string|계정|
+|email|string|이메일|
+|introText|string|자기소개|
+
+### 나를 팔로우 한 사람 목록
+```
+GET /follows/followers
+```
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|follower|object|팔로우한 유저|
+
+##### follower
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|유저 key|
+|account|string|계정|
+|email|string|이메일|
+|introText|string|자기소개|
+
+### 팔로우
+```
+POST /follows/{user-id}
+```
+
+### 언팔로우
+```
+DELETE /follows/{id}
+```

@@ -49,86 +49,76 @@
 # Api 상세
 ## User
 ### 회원가입
-```css
+```
 POST /users
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|userId|string||
-|email|string||
-|password|string||
-|introText|string||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|userId|string||key|
+|email|string|||
+|name|string||닉네임|
+|password|string|||
+|introText|string||자기소개|
 
 ### 로그인
-```css
+```
 POST /login
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|account|string||
-|password|string||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|account|string|||
+|password|string|||
 
 ## Goal
-|POST|/goals|목표 1개 생성|
-|PATCH|/goals/{id}|목표 1개 수정|
-|DELETE|/goals/{id}|목표 1개 삭제|
 
 ### 목표 1개 조회
-```css
+```
 GET /goals/{id}
 ```
 #### response
-|field name|value type|
-|----|----|
-|id|number|
-|orderNo|number|
-|contents|string|
-|color|foramt string("#xxxxxx")|
-|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|
-|introText|string|
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|orderNo|number|순서번호|
+|contents|string|내용|
+|color|foramt string("#xxxxxx")|색상 해시코드값 # 포함|
+|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|공개범위|
 
 ### 목표 전체 조회
 ```css
-GET /goals/{id}
+GET /goals
 ```
 #### response (list)
-|field name|value type|
-|----|----|
-|id|number|
-|orderNo|number|
-|contents|string|
-|color|foramt string("#xxxxxx")|
-|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|
-|introText|string|
+목표 1개 조회와 같음.
 
 ### 목표 1개 생성
 ```css
 POST /goals
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|orderNo|number||
-|contents|string||
-|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")||
-|color|foramt string("#xxxxxx")||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|orderNo|number||순서번호|
+|contents|string||내용|
+|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")||공개범위|
+|color|foramt string("#xxxxxx")||색상 해시코드값 # 포함|
 
 ### 목표 1개 수정
 ```css
-PATCH /goals
+PATCH /goals/{id}
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|contents|string|Y|
-|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|Y|
-|color|foramt string("#xxxxxx")|Y|
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|contents|string|Y|내용|
+|privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|Y|공개범위|
+|color|foramt string("#xxxxxx")|Y|색상 해시코드값 # 포함|
 
 ### 목표 1개 삭제
 ```css
-POST /goals
+DELETE /goals
 ```
 
 ## Todo

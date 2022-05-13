@@ -70,10 +70,7 @@
 # Api 상세
 
 ## User
-### 회원가입
-```
-POST /users
-```
+### `POST /users` 회원가입 
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -83,10 +80,7 @@ POST /users
 |password|string|||
 |introText|string||자기소개|
 
-### 로그인
-```
-POST /login
-```
+### `POST /login` 로그인
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -97,10 +91,7 @@ POST /login
 
 ## Goal
 
-### 목표 1개 조회
-```
-GET /goals/{id}
-```
+### `GET /goals/{id}` 목표 1개 조회
 #### response
 |field name|value type|descriptions|
 |----|----|----|
@@ -110,10 +101,7 @@ GET /goals/{id}
 |color|foramt string("#xxxxxx")|색상 해시코드값 # 포함|
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|공개범위|
 
-### 목표 전체 조회
-```
-GET /goals
-```
+### `GET /goals` 목표 전체 조회
 #### response (list)
 |field name|value type|descriptions|
 |----|----|----|
@@ -123,10 +111,7 @@ GET /goals
 |color|foramt string("#xxxxxx")|색상 해시코드값 # 포함|
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|공개범위|
 
-### 목표 1개 생성
-```
-POST /goals
-```
+### `POST /goals` 목표 1개 생성
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -135,10 +120,7 @@ POST /goals
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")||공개범위|
 |color|foramt string("#xxxxxx")||색상 해시코드값 # 포함|
 
-### 목표 1개 수정
-```
-PATCH /goals/{id}
-```
+### `PATCH /goals/{id}` 목표 1개 수정
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -146,19 +128,13 @@ PATCH /goals/{id}
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|Y|공개범위|
 |color|foramt string("#xxxxxx")|Y|색상 해시코드값 # 포함|
 
-### 목표 1개 삭제
-```
-DELETE /goals
-```
+### `DELETE /goals` 목표 1개 삭제
 
 -----
 
 ## Todo
 
-### 투두 1개 조회
-```
-GET /todos/{id}
-```
+### `GET /todos/{id}` 투두 1개 조회
 #### response
 |field name|value type|descriptions|
 |----|----|----|
@@ -199,10 +175,7 @@ GET /todos/{id}
 |email|string|이메일|
 |introText|string|자기소개|
 
-### 투두 리스트 조회
-```
-GET /todos
-```
+### `GET /todos` 투두 리스트 조회
 #### Params
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -223,10 +196,7 @@ GET /todos
 |isChecked|bool|완료 여부|
 |likes|object|좋아요한 유저 리스트|
 
-#### 1달 투두 현황 조회
-```
-GET /todos/overview
-```
+#### `GET /todos/overview` 1달 투두 현황 조회
 #### Params
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -240,10 +210,7 @@ GET /todos/overview
 |numTodoCount|number|등록한 투두 개수|
 |isCompleted|bool|전부 완료했는지 여부|
 
-### 투두 1개 생성
-```
-POST /todos
-```
+### `POST /todos` 투두 1개 생성
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -261,10 +228,7 @@ POST /todos
 |isRepeatSat|bool||토요일 반복 여부|
 |isRepeatSun|bool||일요일 반복 여부|
 
-### 투두 1개 수정
-```
-PATCH /todos/{id}
-```
+### `PATCH /todos/{id}` 투두 1개 수정
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -281,10 +245,7 @@ PATCH /todos/{id}
 |isRepeatSun|bool|Y|일요일 반복 여부|
 |isChecked|bool|Y|완료 여부|
 
-### 투두 여러개 수정
-```
-PATCH /todos
-```
+### `PATCH /todos` 투두 여러개 수정
 #### Params
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -307,10 +268,7 @@ PATCH /todos
 |isRepeatSun|bool|Y|일요일 반복 여부|
 |isChecked|bool|Y|완료 여부|
 
-### 투두 목표&순서 수정
-```
-PATCH /todos/order
-```
+### `PATCH /todos/order` 투두 목표&순서 수정
 #### request (list)
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -318,15 +276,9 @@ PATCH /todos/order
 |goalId|number||바꿀 목표 key|
 |orderNo|number||바꿀 정렬순서|
 
-### 투두 1개 삭제
-```
-DELETE /todos/{id}
-```
+### `DELETE /todos/{id}` 투두 1개 삭제
 
-### 투두 여러개 삭제
-```
-DELETE /todos
-```
+### `DELETE /todos` 투두 여러개 삭제
 #### Params
 |field name|value type|optional|descriptions|
 |----|----|----|----|
@@ -337,24 +289,15 @@ DELETE /todos
 
 ## Like
 
-### 좋아요
-```
-POST /likes/{todo-id}
-```
+### `POST /likes/{todo-id}` 좋아요
 
-### 좋아요 해제
-```
-DELETE /likes/{todo-id}
-```
+### `DELETE /likes/{todo-id}` 좋아요 해제
 
 -----
 
 ## Follow
 
-### 내가 팔로우 한 사람 목록
-```
-GET /follows/followings
-```
+### `GET /follows/followings` 내가 팔로우 한 사람 목록
 #### Response (list)
 |field name|value type|descriptions|
 |----|----|----|
@@ -369,10 +312,7 @@ GET /follows/followings
 |email|string|이메일|
 |introText|string|자기소개|
 
-### 나를 팔로우 한 사람 목록
-```
-GET /follows/followers
-```
+### `GET /follows/followers` 나를 팔로우 한 사람 목록
 |field name|value type|descriptions|
 |----|----|----|
 |id|number|key|
@@ -386,12 +326,6 @@ GET /follows/followers
 |email|string|이메일|
 |introText|string|자기소개|
 
-### 팔로우
-```
-POST /follows/{user-id}
-```
+### `POST /follows/{user-id}` 팔로우
 
-### 언팔로우
-```
-DELETE /follows/{id}
-```
+### `DELETE /follows/{id}` 언팔로우

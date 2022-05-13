@@ -81,32 +81,32 @@ GET /goals/{id}
 |field name|value type|descriptions|
 |----|----|----|
 |id|number|key|
-|orderNo|number|순서번호|
+|orderNo|number|정렬순서|
 |contents|string|내용|
 |color|foramt string("#xxxxxx")|색상 해시코드값 # 포함|
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")|공개범위|
 
 ### 목표 전체 조회
-```css
+```
 GET /goals
 ```
 #### response (list)
 목표 1개 조회와 같음.
 
 ### 목표 1개 생성
-```css
+```
 POST /goals
 ```
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
-|orderNo|number||순서번호|
+|orderNo|number||정렬순서|
 |contents|string||내용|
 |privacy|enum string("PUBLIC", "PRIVATE", "FOLLOWINGS", "HIDDEN")||공개범위|
 |color|foramt string("#xxxxxx")||색상 해시코드값 # 포함|
 
 ### 목표 1개 수정
-```css
+```
 PATCH /goals/{id}
 ```
 #### request
@@ -117,175 +117,175 @@ PATCH /goals/{id}
 |color|foramt string("#xxxxxx")|Y|색상 해시코드값 # 포함|
 
 ### 목표 1개 삭제
-```css
+```
 DELETE /goals
 ```
 
 ## Todo
 
 ### 투두 1개 조회
-```css
+```
 GET /todos/{id}
 ```
 #### response
-|field name|value type|
-|----|----|
-|id|number|
-|goalId|number|
-|orderNo|number|
-|contents|string|
-|date|localdate|
-|startRepeatDate|localdate|
-|endRepeatDate|localdate|
-|repeatDays|object|
-|isChecked|bool|
-|likes|object|
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|goalId|number|상위 목표 key|
+|orderNo|number|정렬순서|
+|contents|string|내용|
+|date|localdate|일자|
+|startRepeatDate|localdate|반복시작일자|
+|endRepeatDate|localdate|반복종료일자|
+|repeatDays|object|요일별 반복 여부|
+|isChecked|bool|완료 여부|
+|likes|object|좋아요한 유저 리스트|
 
 ##### repeatDays
-|field name|value type|
-|----|----|
-|MON|bool|
-|TUE|bool|
-|WEN|bool|
-|THU|bool|
-|FRI|bool|
-|SAT|bool|
-|SUN|bool|
+|field name|value type|descriptions|
+|----|----|----|
+|MON|bool||
+|TUE|bool||
+|WEN|bool||
+|THU|bool||
+|FRI|bool||
+|SAT|bool||
+|SUN|bool||
 
 ##### likes (list)   
-|field name|value type|
-|----|----|
-|id|number|
-|user|object|
+|field name|value type|descriptions|
+|----|----|----|
+|id|number||
+|user|object||
 
 ##### user  
-|field name|value type|
-|----|----|
-|id|number|
-|account|string|
-|name|string|
-|email|string|
-|introText|string|
+|field name|value type|descriptions|
+|----|----|----|
+|id|number|key|
+|account|string|계정|
+|name|string|닉네임|
+|email|string|이메일|
+|introText|string|자기소개|
 
 ### 투두 리스트 조회
-```css
+```
 GET /todos
 ```
+#### Params
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|userId|number||유저 key|
+|date|localdate(yyyy-mm-dd)||일자|
+
 #### response (list)
 투두 1개 가져오기 response 와 동일
 
-#### Params
-|field name|value type|optional|
-|----|----|----|
-|userId|number||
-|date|localdate(yyyy-mm-dd)||
-
 #### 1달 투두 현황 조회
-```css
+```
 GET /todos/overview
 ```
 #### Params
-|field name|value type|optional|
-|----|----|----|
-|userId|number||
-|dateYm|localdate(yyyy-mm)||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|userId|number||유저 key|
+|dateYm|localdate(yyyy-mm)||조회할 연월|
 
 #### Response (list)
-|field name|value type|
-|----|----|
-|numTodoDay|number|
-|numTodoCount|number|
-|isCompleted|bool|
+|field name|value type|descriptions|
+|----|----|----|
+|numTodoDay|number|일자|
+|numTodoCount|number|등록한 투두 개수|
+|isCompleted|bool|전부 완료했는지 여부|
 
 ### 투두 1개 생성
-```css
+```
 POST /todos
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|goalId|number||
-|orderNo|number||
-|contents|string||
-|date|localdate||
-|startRepeatDate|localdate||
-|endRepeatDate|localdate||
-|isRepeatMon|bool||
-|isRepeatTue|bool||
-|isRepeatWen|bool||
-|isRepeatThu|bool||
-|isRepeatFri|bool||
-|isRepeatSat|bool||
-|isRepeatSun|bool||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|goalId|number||목표 key|
+|orderNo|number||정렬순서|
+|contents|string||내용|
+|date|localdate||일자|
+|startRepeatDate|localdate||반복시작일자|
+|endRepeatDate|localdate||반복종료일자|
+|isRepeatMon|bool||월요일 반복 여부|
+|isRepeatTue|bool||화요일 반복 여부|
+|isRepeatWen|bool||수요일 반복 여부|
+|isRepeatThu|bool||목요일 반복 여부|
+|isRepeatFri|bool||금요일 반복 여부|
+|isRepeatSat|bool||토요일 반복 여부|
+|isRepeatSun|bool||일요일 반복 여부|
 
 ### 투두 1개 수정
-```css
+```
 PATCH /todos/{id}
 ```
 #### request
-|field name|value type|optional|
-|----|----|----|
-|contents|string|Y|
-|date|localdate|Y|
-|startRepeatDate|localdate|Y|
-|endRepeatDate|localdate|Y|
-|isRepeatMon|bool|Y|
-|isRepeatTue|bool|Y|
-|isRepeatWen|bool|Y|
-|isRepeatThu|bool|Y|
-|isRepeatFri|bool|Y|
-|isRepeatSat|bool|Y|
-|isRepeatSun|bool|Y|
-|isChecked|bool|Y|
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|contents|string|Y|내용|
+|date|localdate|Y|일자|
+|startRepeatDate|localdate|Y|반복시작일자|
+|endRepeatDate|localdate|Y|반복종료일자|
+|isRepeatMon|bool|Y|월요일 반복 여부|
+|isRepeatTue|bool|Y|화요일 반복 여부|
+|isRepeatWen|bool|Y|수요일 반복 여부|
+|isRepeatThu|bool|Y|목요일 반복 여부|
+|isRepeatFri|bool|Y|금요일 반복 여부|
+|isRepeatSat|bool|Y|토요일 반복 여부|
+|isRepeatSun|bool|Y|일요일 반복 여부|
+|isChecked|bool|Y|완료 여부|
 
 ### 투두 여러개 수정
-```css
+```
 PATCH /todos
 ```
 #### Params
-|field name|value type|optional|
-|----|----|----|
-|date|localdate(yyyy-mm-dd)|Y|
-|isChecked|bool|Y|
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|date|localdate(yyyy-mm-dd)|Y|일자|
+|isChecked|bool|Y|완료 여부|
 
 #### request
-|field name|value type|optional|
-|----|----|----|
-|contents|string|Y|
-|date|localdate|Y|
-|startRepeatDate|localdate|Y|
-|endRepeatDate|localdate|Y|
-|isRepeatMon|bool|Y|
-|isRepeatTue|bool|Y|
-|isRepeatWen|bool|Y|
-|isRepeatThu|bool|Y|
-|isRepeatFri|bool|Y|
-|isRepeatSat|bool|Y|
-|isRepeatSun|bool|Y|
-|isChecked|bool|Y|
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|contents|string|Y|내용|
+|date|localdate|Y|일자|
+|startRepeatDate|localdate|Y|반복시작일자|
+|endRepeatDate|localdate|Y|반복종료일자|
+|isRepeatMon|bool|Y|월요일 반복 여부|
+|isRepeatTue|bool|Y|화요일 반복 여부|
+|isRepeatWen|bool|Y|수요일 반복 여부|
+|isRepeatThu|bool|Y|목요일 반복 여부|
+|isRepeatFri|bool|Y|금요일 반복 여부|
+|isRepeatSat|bool|Y|토요일 반복 여부|
+|isRepeatSun|bool|Y|일요일 반복 여부|
+|isChecked|bool|Y|완료 여부|
 
 ### 투두 목표&순서 수정
-```css
+```
 PATCH /todos/order
 ```
 #### request (list)
-|field name|value type|optional|
-|----|----|----|
-|id|number||
-|goalId|number||
-|orderNo|number||
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|id|number||key|
+|goalId|number||바꿀 목표 key|
+|orderNo|number||바꿀 정렬순서|
 
 ### 투두 1개 삭제
-```css
+```
 DELETE /todos/{id}
 ```
 
 ### 투두 여러개 삭제
-```css
+```
 DELETE /todos
 ```
 #### Params
-|field name|value type|optional|
-|----|----|----|
-|date|localdate(yyyy-mm-dd)|Y|
-|isChecked|bool|Y|
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|date|localdate(yyyy-mm-dd)|Y|일자|
+|isChecked|bool|Y|완료여부|

@@ -1,3 +1,23 @@
+# API Response
+
+#### Success
+```
+{
+    "success": true,
+    "data": object,
+    "errorMessage": null
+}
+```
+
+#### Fail
+```
+{
+    "success": false,
+    "data": null,
+    "errorMessage": "error message ..."
+}
+```
+
 # API 목록
 
 ### [User](#user-1)
@@ -43,9 +63,9 @@
 |DELETE|/follows/{id}|언팔로우|
 
 -----
------
 
 # Api 상세
+
 ## User
 ### 회원가입
 ```
@@ -69,6 +89,8 @@ POST /login
 |----|----|----|----|
 |account|string|||
 |password|string|||
+
+-----
 
 ## Goal
 
@@ -119,6 +141,8 @@ PATCH /goals/{id}
 ```
 DELETE /goals
 ```
+
+-----
 
 ## Todo
 
@@ -289,6 +313,7 @@ DELETE /todos
 |date|localdate(yyyy-mm-dd)|Y|일자|
 |isChecked|bool|Y|완료여부|
 
+-----
 
 ## Like
 
@@ -302,6 +327,7 @@ POST /likes/{todo-id}
 DELETE /likes/{todo-id}
 ```
 
+-----
 
 ## Follow
 

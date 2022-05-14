@@ -1,5 +1,5 @@
 # Intro
-- host : `https://clonetodo.herokuapp.com`
+- host : `https://clonetodo.herokuapp.com/api/v1`
 
 # API Response
 
@@ -43,18 +43,18 @@
 |----|----|----|
 |GET|/todos/{id}|투두 1개 조회|
 |GET|/todos|목표, 좋아요를 포함한 투두 리스트 조회|
-|GET|/todos/overview|userId 와 dateYm 조건에 해당하는 1달 투두 현황 조회|
+|GET|/todos/overview|1달 투두 현황 조회|
 |POST|/todos|투두 1개 생성|
 |PATCH|/todos/{id}|투두 1개 수정|
-|PATCH|/todos?date|date 와 isChecked 조건에 해당하는 투두 여러개 수정|
+|PATCH|/todos|투두 여러개 수정|
 |PATCH|/todos/order|투두 목표 및 순서 변경|
 |DELETE|/todos/{id}|투두 1개 삭제|
-|DELETE|/todos|date 와 isChecked 조건에 해당하는 투두 여러개 삭제|
+|DELETE|/todos|투두 여러개 삭제|
 
 ### [Like](#like-1)
 |method|url|Descriptions|
 |----|----|----|
-|POST|/likes/{todo-id}|좋아요|
+|POST|/likes|좋아요|
 |DELETE|/likes/{todo-id}|좋아요 취소|
 
 ### [Follow](#follow-1)
@@ -62,7 +62,7 @@
 |----|----|----|
 |GET|/follows/followings|내가 팔로우한 유저 목록 조회|
 |GET|/follows/followers|나를 팔로우한 사람 목록 조회|
-|POST|/follows/{user-id}|팔로우|
+|POST|/follows|팔로우|
 |DELETE|/follows/{id}|언팔로우|
 
 -----
@@ -289,7 +289,11 @@
 
 ## Like
 
-### `POST /likes/{todo-id}` 좋아요
+### `POST /likes` 좋아요
+#### request
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|userId|number||좋아요할 유저 key|
 
 ### `DELETE /likes/{todo-id}` 좋아요 해제
 
@@ -326,6 +330,10 @@
 |email|string|이메일|
 |introText|string|자기소개|
 
-### `POST /follows/{user-id}` 팔로우
+### `POST /follows` 팔로우
+#### request
+|field name|value type|optional|descriptions|
+|----|----|----|----|
+|userId|number||팔로우할 유저 key|
 
 ### `DELETE /follows/{id}` 언팔로우

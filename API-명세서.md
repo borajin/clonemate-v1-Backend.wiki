@@ -293,7 +293,7 @@
 #### request
 |field name|value type|optional|descriptions|
 |----|----|----|----|
-|userId|number||좋아요할 유저 key|
+|todoId|number||좋아요할 투두 key|
 
 ### `DELETE /likes/{todo-id}` 좋아요 해제
 

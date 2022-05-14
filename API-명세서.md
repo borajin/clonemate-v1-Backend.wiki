@@ -180,7 +180,7 @@
 |field name|value type|optional|descriptions|
 |----|----|----|----|
 |userId|number||유저 key|
-|date|localdate(yyyy-mm-dd)||일자|
+|date|localdate(yyyy-mm-dd)|Y|일자|
 
 #### response (list)
 |field name|value type|descriptions|
@@ -200,8 +200,8 @@
 #### Params
 |field name|value type|optional|descriptions|
 |----|----|----|----|
-|userId|number||유저 key|
-|dateYm|localdate(yyyy-mm)||조회할 연월|
+|userId|number|Y|유저 key|
+|dateYm|localdate(yyyy-mm)|Y|조회할 연월|
 
 #### Response (list)
 |field name|value type|descriptions|

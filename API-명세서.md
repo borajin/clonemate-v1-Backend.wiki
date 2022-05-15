@@ -1,5 +1,6 @@
 # Intro
-- host : `https://clonetodo.herokuapp.com/api/v1`
+- user/login host : `https://clonetodo.herokuapp.com/`
+- todo/goal/like/follow host : `https://clonetodo.herokuapp.com/api/v1`
 
 # API Response
 
